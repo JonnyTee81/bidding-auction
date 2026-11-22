@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Next.js and build output
+.next/
+out/
+dist/
+build/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+coverage/
+playwright-report/
+test-results/
+
+# Logs and local tooling
+*.log
+.DS_Store
+.turbo/
+.vercel/
+
+# Supabase local development
+.supabase/
