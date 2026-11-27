@@ -2,7 +2,7 @@
 
 ## Status
 
-Approved architectural direction, with production payment liability and seller payout decisions unresolved.
+Approved architectural direction for UI design and the local MVP, with production payment liability and seller payout decisions unresolved.
 
 Implementation may proceed within the architecture and milestone boundaries below. Major architectural deviations, security-sensitive tradeoffs, significant ongoing costs or vendor lock-in, and production marketplace payment arrangements require explicit approval.
 
@@ -122,7 +122,7 @@ Milestone 3 should use Stripe Checkout in test mode only:
 - Reconcile stale `awaiting_payment` sales with a retryable job.
 - Expose failed, disputed, refunded, and defaulted payments to admins.
 
-Stripe Connect remains a future architecture option. Its charge model, merchant-of-record position, refund and chargeback responsibility, negative-balance exposure, and seller payout timing are not approved for production and must be resolved before real-money marketplace transactions are enabled.
+Stripe Connect remains deferred for production activation. The charge model, merchant-of-record position, refund and chargeback responsibility, negative-balance exposure, marketplace liability, and seller payout timing must be explicitly decided before real-money marketplace transactions are enabled. These decisions do not block UI design, local development, or Stripe test-mode work.
 
 ### Other risks
 
@@ -134,6 +134,24 @@ Stripe Connect remains a future architecture option. Its charge model, merchant-
 - Rate-limit authentication and bidding endpoints.
 - Store UTC and format times only at the presentation layer.
 - Avoid logging payment secrets, credentials, or unnecessary personal data.
+
+### Outstanding concern classification
+
+**Blocking the next milestone**
+
+- Complete the UI direction review before scaffolding Milestone 1.
+- Keep the first implementation slice limited to public catalog and auction-detail experiences with seeded data.
+
+**Required before a future milestone**
+
+- Enforce verified-email bidding and server-side buyer, seller, and admin authorization before the auction engine is usable.
+- Add deterministic tests for concurrent bids, server-authoritative expiration, hard close, and idempotent sale creation before Milestone 2 is complete.
+- Decide Stripe Connect charge model, seller payout timing, refund and chargeback responsibility, merchant-of-record position, and marketplace liability before production marketplace payments.
+- Define cron authentication, migration/deployment checks, and production operational controls when those capabilities enter implementation.
+
+**Optional improvement**
+
+- Expand notification history, photo-upload polish, and richer operational dashboards after the core buyer journey is working.
 
 ## MVP milestones
 
@@ -153,7 +171,14 @@ Deliverables:
 - Basic responsive UI design system
 - Initial Playwright smoke tests
 
-Definition of done: the application starts locally, seeded auctions are visible, navigation works, and automated smoke tests pass.
+Acceptance criteria:
+
+- The application starts locally with seeded auctions visible in the catalog and detail view.
+- Public navigation works at desktop and mobile widths, including loading, empty, and error states for the designed slice.
+- Playwright verifies catalog-to-detail navigation and the primary auction-detail rendering path.
+- No authentication, payment, or production infrastructure is required for this milestone.
+
+Testing expectations: Playwright smoke coverage for the public journey plus basic component or route checks where useful.
 
 ### Milestone 2 — Working Auction Engine
 
@@ -171,7 +196,17 @@ Deliverables:
 - Idempotent winner and sale creation
 - Unit, integration, and Playwright tests for critical auction workflows
 
-Definition of done: authenticated participants can place competing bids, invalid bids are rejected, and auctions close reliably with exactly one winning outcome.
+Acceptance criteria:
+
+- Unauthenticated users cannot bid; only authenticated participants with verified email may bid.
+- Buyer, seller, and admin operations enforce authorization on the server, not only in the UI.
+- Competing bids serialize safely: valid bids are ordered correctly, minimum increments are enforced, and a race cannot create two current high bids.
+- Bids at or after the authoritative server `ends_at` are rejected, regardless of the client timer or cron timing.
+- Core auction terms become immutable after the first bid.
+- Closing is idempotent and produces at most one sale with an auditable winning outcome.
+- Playwright verifies sign-in/bid states, invalid-bid feedback, and the closed-auction path; unit/integration tests cover concurrency and expiration rules.
+
+Testing expectations: unit tests for domain rules, database-backed integration tests for transaction boundaries, and Playwright coverage for the critical participant journey.
 
 ### Milestone 3 — Complete Buyer Transaction
 
@@ -186,18 +221,25 @@ Deliverables:
 - Buyer payment confirmation and failure states
 - Automated tests for checkout and payment handling
 
-Definition of done: a winning bidder can complete a simulated purchase, and the application reliably records the resulting payment state.
+Acceptance criteria:
+
+- A qualifying winner can be sent to Stripe Checkout in test mode through a server-created session.
+- Signed Stripe webhook events are verified, deduplicated, and authoritative for payment state.
+- Repeated webhook delivery does not duplicate payment transitions or downstream work.
+- Playwright verifies the buyer payment entry and success/failure states using test fixtures or a controlled test flow.
+
+Testing expectations: webhook unit/integration tests, idempotency coverage, and Playwright verification of the buyer payment journey.
 
 ## Deferred roadmap
 
 The following remain part of the approved product direction but are deferred beyond the first three milestones:
 
-- Seller payout onboarding and Stripe Connect activation
-- Production marketplace payment liability and payout arrangements
-- Complete seller-managed fulfillment workflows
-- Advanced administration and operational review tooling
-- Expanded notification coverage
-- Photo-upload polish and production object-storage workflows
+- Seller approval, business/identity verification, onboarding, and first-listing approval
+- Seller-managed pickup/shipping fulfillment and tracking updates
+- Admin operations for suspensions, exceptional cancellations, payment/fulfillment review, and manual refunds
+- Full notification coverage for approvals, outbids, closing, payment, shipping, and admin actions
+- Production photo storage and upload polish
+- Production payment readiness: Stripe Connect charge model, seller payouts, refund/chargeback responsibility, merchant-of-record position, and marketplace liability
 - Anti-sniping, proxy bidding, multi-unit allocation, international commerce, automated tax, and full dispute workflows
 
 ## UI design exploration
@@ -245,7 +287,7 @@ No image-generation skill is needed initially. Real equipment photography and a 
 11. Add Stripe test Checkout and signed webhook processing for Milestone 3.
 12. Add payment-state UI and automated checkout/payment tests.
 13. Review Milestone 3 locally and confirm its definition of done.
-14. Resolve production payment liability and payout decisions before enabling real-money transactions.
+14. Resolve Stripe Connect charge model, seller payout, refund/chargeback, merchant-of-record, and marketplace-liability decisions before enabling real-money transactions.
 15. Implement the deferred seller, fulfillment, administration, notification, and production-storage capabilities.
 
 ## Decisions requiring explicit approval
