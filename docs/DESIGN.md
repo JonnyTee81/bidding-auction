@@ -8,6 +8,8 @@ It presents surplus computing equipment with the calm confidence of a refined co
 
 Prototype A reference: `prototypes/index.html` with `?direction=a`.
 
+The refined prototype remains isolated under `prototypes/`; it is review tooling, not production application code. Use `?direction=a&mobile=1` to inspect the constrained mobile frame.
+
 ## Design principles
 
 - **Trust before urgency.** Make condition, location, fulfillment, bid amount, and time remaining easy to scan before asking for action.
@@ -70,6 +72,7 @@ Use Tailwind CSS and shadcn/ui conventions for production implementation. Keep c
 - **Bid history:** anonymized handles only, amount, relative timestamp, and a current-high-bid marker. Never expose bidder identity.
 - **Gallery:** large image first, compact thumbnail row, selected state with an outline, descriptive accessible labels, and a clear indication when imagery is illustrative or simulated.
 - **Icons:** use Lucide React in production. Use icons for navigation, back, status, close, and bid actions; pair meaningful icons with text and provide accessible names for icon-only controls.
+- **Prototype affordances:** the exploration includes a mobile menu, persistent search/filter empty state, selectable gallery thumbnails, information tabs, simulated bid validation/success, and a closed-auction preview. The floating direction/state control is review tooling only and must not ship.
 
 ## Responsive behavior
 
@@ -101,6 +104,18 @@ Use Tailwind CSS and shadcn/ui conventions for production implementation. Keep c
 
 ## Prototype verification notes
 
-The selected prototype is a static browser exploration. It includes simulated sign-in, bid validation/success, closed-auction preview, search, filters, and gallery affordances. It does not authenticate users, persist bids, run a real countdown, enforce server rules, process payments, or connect to a backend.
+The selected prototype is a static browser exploration. Browser verification covered:
 
-Before production implementation, translate these conventions into the approved Next.js/Tailwind/shadcn foundation and add Playwright coverage for catalog-to-detail navigation, bid validation, verified-email gating, authoritative expiration, and closed-auction rendering.
+- desktop catalog rendering in the Premium Minimalist direction;
+- catalog-to-detail navigation;
+- below-minimum bid validation and accepted-bid feedback;
+- gallery thumbnail selection and bid-history tab selection;
+- search no-results and reset-to-active behavior;
+- closed-auction preview;
+- mobile catalog rendering, constrained headline sizing, and mobile navigation open/close behavior.
+
+It does not authenticate users, persist bids, run a real countdown, enforce server rules, process payments, or connect to a backend. Loading, network-error, and authentication-gated production states remain implementation work and should use the same layout/tokens.
+
+## Implementation handoff
+
+Prototype A is ready to guide Milestone 1 implementation. Translate the tokens and patterns above into the approved Next.js/Tailwind/shadcn foundation, preserve the public catalog → auction-detail hierarchy, and add Playwright coverage for catalog-to-detail navigation, responsive navigation, bid validation, verified-email gating, authoritative expiration, and closed-auction rendering.

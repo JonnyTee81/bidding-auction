@@ -17,6 +17,9 @@ coverage/
 playwright-report/
 test-results/
 
+# TypeScript incremental cache
+*.tsbuildinfo
+
 # Logs and local tooling
 *.log
 .DS_Store
