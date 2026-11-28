@@ -2,8 +2,8 @@ import Link from "next/link";
 import { MapPin, Timer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
-export function AuctionCard({ title, category, location, bid, time, art }: { title: string; category: string; location: string; bid: string; time: string; art: string }) {
-  return <Link className="auction-card" href="/auctions/thinkstation-p620">
+export function AuctionCard({ slug, title, category, location, bid, time, art }: { slug: string; title: string; category: string; location: string; bid: string; time: string; art: string }) {
+  return <Link className="auction-card" href={`/auctions/${slug}`}>
     <div className={`card-art ${art}`}><Badge>{category}</Badge><div className="device" aria-hidden="true"><span className="device-stripe" /></div></div>
     <div className="card-body">
       <div className="card-meta"><span><MapPin size={13} aria-hidden="true" /> {location}</span><span>{category}</span></div>
