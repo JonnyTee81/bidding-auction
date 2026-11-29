@@ -38,4 +38,10 @@ npm run db:migrate
 npm run db:seed
 ```
 
-To safely recreate the local schema and deterministic sample data, run `npm run db:reset`. This drops only the Compose database schema. `npm run test:db` verifies the seeded active and closed auction queries against the local database.
+To safely recreate the local schema and deterministic sample data, run the reset only against the local Compose database with an explicit opt-in:
+
+```bash
+ALLOW_LOCAL_DB_RESET=true npm run db:reset
+```
+
+The command fails closed unless the opt-in is present and `DATABASE_URL` points to PostgreSQL on `localhost`, `127.0.0.1`, or `[::1]`, using the `auction_house` database and the default local port. It rejects production, hosted, alternate, query-parameterized, and malformed targets. It never logs the connection URL. `npm run test:db` verifies the seeded active and closed auction queries against the local database.

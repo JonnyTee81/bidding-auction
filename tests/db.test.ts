@@ -7,6 +7,7 @@ test("seed data includes three active auctions", async () => {
   assert.equal(active.length, 3);
   assert.ok(active.every((auction) => auction.status === "active"));
   assert.ok(active.every((auction) => Number.isInteger(auction.currentBidCents)));
+  assert.ok(active.every((auction) => Number.isInteger(auction.minimumBidIncrementCents)));
 });
 
 test("seed data includes a readable closed auction", async () => {

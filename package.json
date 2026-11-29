@@ -14,7 +14,7 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:reset": "tsx scripts/reset.ts",
-    "test:db": "tsx --test tests/db.test.ts"
+    "test:db": "tsx --test tests/db.test.ts tests/reset-safety.test.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
