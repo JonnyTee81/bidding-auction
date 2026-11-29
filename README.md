@@ -15,7 +15,7 @@ npm run db:seed
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The initial shell includes a seeded public catalog and auction detail route; auction state, authentication, payments, and persistence are intentionally deferred.
+Open [http://localhost:3000](http://localhost:3000). The public catalog and detail route read seeded data; auction state, authentication, and payments remain deferred.
 
 Run checks with:
 
