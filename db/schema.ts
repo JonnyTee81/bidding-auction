@@ -33,3 +33,4 @@ export const auctionPhotos = pgTable("auction_photos", {
 });
 
 export type Auction = typeof auctions.$inferSelect;
+export type AuctionPhoto = typeof auctionPhotos.$inferSelect;

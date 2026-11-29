@@ -28,6 +28,8 @@ npm run test:e2e
 
 The UI follows the Premium Minimalist direction in `docs/DESIGN.md`. The `prototypes/` directory remains review tooling and is not used by the production app.
 
+When `DATABASE_URL` is not configured, local development and Vercel Preview use the deterministic bundled seed catalog so the public browsing experience remains available. Production continues to require an explicitly configured database.
+
 ## Local database
 
 The local database runs in Docker Compose with PostgreSQL 16. `DATABASE_URL` defaults to the Compose credentials shown in `.env.example`; copy that file to `.env.local` only if you need to override it.

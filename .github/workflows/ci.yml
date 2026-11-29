@@ -62,5 +62,8 @@ jobs:
       - name: Run database tests
         run: npm run test:db
 
+      - name: Run catalog unit tests
+        run: npm run test:catalog
+
       - name: Run Playwright smoke tests
         run: npm run test:e2e
