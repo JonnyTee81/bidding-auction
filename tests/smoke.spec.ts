@@ -4,6 +4,7 @@ test("renders the auction shell and supports keyboard navigation", async ({ page
   await page.goto("/");
   await expect(page).toHaveTitle(/Auction House/);
   await expect(page.getByRole("main")).toContainText("Good equipment");
+  await expect(page.getByText("3 lots currently bidding")).toBeVisible();
   await expect(page.getByRole("link", { name: "Skip to main content" })).toHaveAttribute("href", "#main-content");
   await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Lenovo ThinkStation P620" })).toBeVisible();
@@ -36,6 +37,7 @@ test("navigates only actionable lots to their detail route", async ({ page }) =>
   await expect(page.getByLabel("Your maximum bid")).toBeVisible();
   await expect(page.getByLabel("Your maximum bid")).toBeDisabled();
   await expect(page.getByRole("button", { name: "Sign in to bid" })).toBeDisabled();
+  await expect(page.getByText("Next minimum bid $1,265")).toBeVisible();
 
   await page.goto("/");
   await expect(page.getByText("Detail coming soon")).toHaveCount(2);
@@ -49,4 +51,13 @@ test("renders honest placeholder destinations", async ({ page }) => {
 
   await page.goto("/sell");
   await expect(page.getByRole("heading", { name: "Give good equipment another run." })).toBeVisible();
+});
+
+test("renders a closed auction without bidding controls", async ({ page }) => {
+  await page.goto("/auctions/poweredge-r740");
+  await expect(page.getByText("Auction closed")).toBeVisible();
+  await expect(page.getByText("Final bid")).toBeVisible();
+  await expect(page.getByText("no longer accepting bids")).toBeVisible();
+  await expect(page.getByLabel("Your maximum bid")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Sign in to bid" })).toHaveCount(0);
 });
