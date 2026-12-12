@@ -12,7 +12,7 @@ npm install
 npm run db:up
 npm run db:migrate
 npm run db:seed
-npm run dev
+npm run dev -- --hostname 127.0.0.1
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The public catalog and detail route read seeded data; auction state, authentication, and payments remain deferred.
@@ -25,6 +25,15 @@ npm run lint
 npm run build
 npm run test:e2e
 ```
+
+The Playwright suite starts its own clean Next.js dev server on `127.0.0.1:3000` and runs against both desktop and mobile Chromium. It does not call production services. Install the browser once before the first run:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+For a full local readiness check, run the database setup above, then `npm run typecheck`, `npm run lint`, `npm run build`, `npm run test:db`, `npm run test:catalog`, and `npm run test:e2e`. If `DATABASE_URL` is unset, the app uses the deterministic bundled catalog so the browser smoke suite can still run without PostgreSQL.
 
 The UI follows the Premium Minimalist direction in `docs/DESIGN.md`. The `prototypes/` directory remains review tooling and is not used by the production app.
 
