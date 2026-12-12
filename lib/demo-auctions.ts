@@ -23,7 +23,7 @@ export const demoAuctions: DemoAuction[] = [
     status: "active",
     createdAt: demoNow,
     updatedAt: demoNow,
-    photos: [{ id: "00000000-0000-4000-8000-000000000101", auctionId: "00000000-0000-4000-8000-000000000001", storageKey: "seed/thinkstation-p620", altText: "Lenovo ThinkStation P620 reference image", displayOrder: 0 }],
+    photos: [{ id: "00000000-0000-4000-8000-000000000101", auctionId: "00000000-0000-4000-8000-000000000001", storageKey: "seed/thinkstation-p620-front", altText: "Lenovo ThinkStation P620 front reference image", displayOrder: 0 }, { id: "00000000-0000-4000-8000-000000000105", auctionId: "00000000-0000-4000-8000-000000000001", storageKey: "seed/thinkstation-p620-side", altText: "Lenovo ThinkStation P620 side reference image", displayOrder: 1 }, { id: "00000000-0000-4000-8000-000000000106", auctionId: "00000000-0000-4000-8000-000000000001", storageKey: "seed/thinkstation-p620-rear", altText: "Lenovo ThinkStation P620 rear reference image", displayOrder: 2 }],
   },
   {
     id: "00000000-0000-4000-8000-000000000002",
@@ -43,7 +43,7 @@ export const demoAuctions: DemoAuction[] = [
     status: "active",
     createdAt: demoNow,
     updatedAt: demoNow,
-    photos: [{ id: "00000000-0000-4000-8000-000000000102", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680", altText: "Dell Precision 5680 Mobile reference image", displayOrder: 0 }],
+    photos: [{ id: "00000000-0000-4000-8000-000000000102", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680-front", altText: "Dell Precision 5680 Mobile front reference image", displayOrder: 0 }, { id: "00000000-0000-4000-8000-000000000107", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680-side", altText: "Dell Precision 5680 Mobile side reference image", displayOrder: 1 }],
   },
   {
     id: "00000000-0000-4000-8000-000000000003",

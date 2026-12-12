@@ -34,10 +34,19 @@ test("navigates every catalog card to its detail route", async ({ page }) => {
   await page.getByRole("link", { name: "Lenovo ThinkStation P620" }).click();
   await expect(page).toHaveURL(/auctions\/thinkstation-p620/);
   await expect(page.getByRole("heading", { name: "Lenovo ThinkStation P620" })).toBeVisible();
-  await expect(page.getByLabel("Your maximum bid")).toBeVisible();
-  await expect(page.getByLabel("Your maximum bid")).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Sign in to bid" })).toBeDisabled();
+  await expect(page.getByText("Real bidding isn’t available yet")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Bidding coming in Milestone 2" })).toBeDisabled();
   await expect(page.getByText("Next minimum bid $1,265")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Specifications" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bid history" })).toBeVisible();
+  await expect(page.getByText("northstar••")).toBeVisible();
+
+  const gallery = page.getByRole("group", { name: /image gallery/ });
+  await expect(gallery).toBeVisible();
+  const secondImage = gallery.getByRole("button", { name: /Show image 2/ });
+  await secondImage.focus();
+  await page.keyboard.press("Enter");
+  await expect(secondImage).toHaveAttribute("aria-pressed", "true");
 
   await page.goto("/");
   await expect(page.getByRole("link", { name: /Dell Precision 5680 Mobile/ })).toHaveCount(1);
@@ -74,6 +83,19 @@ test("renders a closed auction without bidding controls", async ({ page }) => {
   await expect(page.getByText("Auction closed")).toBeVisible();
   await expect(page.getByText("Final bid")).toBeVisible();
   await expect(page.getByText("no longer accepting bids")).toBeVisible();
-  await expect(page.getByLabel("Your maximum bid")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Sign in to bid" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Bidding coming/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Back to auctions/ })).toBeVisible();
+});
+
+test("renders a recoverable not-found state and mobile detail flow", async ({ page }) => {
+  await page.goto("/auctions/not-a-real-lot");
+  await expect(page.getByRole("heading", { name: "That lot may have moved on." })).toBeVisible();
+  await page.getByRole("link", { name: /Back to auctions/ }).click();
+  await expect(page).toHaveURL(/\/$/);
+
+  await page.goto("/auctions/precision-5680");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole("heading", { name: "Dell Precision 5680 Mobile" })).toBeVisible();
+  await expect(page.locator(".detail-grid")).toHaveCSS("grid-template-columns", "354px");
+  await expect(page.getByRole("heading", { name: "Getting the lot" })).toBeVisible();
 });
