@@ -43,7 +43,11 @@ export const demoAuctions: DemoAuction[] = [
     status: "active",
     createdAt: demoNow,
     updatedAt: demoNow,
+<<<<<<< HEAD
     photos: [{ id: "00000000-0000-4000-8000-000000000102", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680-front", altText: "Dell Precision 5680 Mobile front reference image", displayOrder: 0 }, { id: "00000000-0000-4000-8000-000000000107", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680-side", altText: "Dell Precision 5680 Mobile side reference image", displayOrder: 1 }],
+=======
+    photos: [{ id: "00000000-0000-4000-8000-000000000102", auctionId: "00000000-0000-4000-8000-000000000002", storageKey: "seed/precision-5680", altText: "Dell Precision 5680 Mobile reference image", displayOrder: 0 }],
+>>>>>>> origin/main
   },
   {
     id: "00000000-0000-4000-8000-000000000003",
